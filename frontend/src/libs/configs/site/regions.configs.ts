@@ -1,3 +1,5 @@
+import RoutesConfig from "./routes.configs"
+
 export type RegionConfig = {
     id: string
     label: string
@@ -18,7 +20,7 @@ const RegionsConfig = {
     STACK: { id: "stack", label: ".stack", nav: "0x4000", address: "0x00004000", base: 0x4000, range: "0x00004000-0x00004fff", perms: "r--", href: "/#stack" },
     WORK: { id: "work", label: ".work", nav: "0x5000", address: "0x00005000", base: 0x5000, range: "0x00005000-0x00005fff", perms: "rw-", href: "/#work" },
     CONTACT: { id: "contact", label: ".contact", nav: "0x6000", address: "0x00006000", base: 0x6000, range: "0x00006000-0x00006fff", perms: "r--", href: "/#contact" },
-    SYMTAB: { id: "symtab", label: ".symtab", nav: "0x10000", address: "0x00010000", base: 0x10000, range: "0x00010000-0x00010fff", perms: "r--", href: "/get/all/projects" },
+    SYMTAB: { id: "symtab", label: ".symtab", nav: "0x10000", address: "0x00010000", base: 0x10000, range: "0x00010000-0x00010fff", perms: "r--", href: RoutesConfig.PROJECTS },
     FAULT: { id: "fault", label: ".fault", nav: "", address: "0x00000404", base: 0x404, range: "0x00000404-0x00000413", perms: "r--", href: "/" },
 } satisfies Record<string, RegionConfig>
 

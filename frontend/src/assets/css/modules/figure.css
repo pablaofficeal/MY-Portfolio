@@ -1,0 +1,222 @@
+.figure-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+}
+
+.figure {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+}
+
+.region--visible .figure {
+    animation: figure-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--row, 0) * 140ms + 200ms);
+}
+
+.figure--preview {
+    margin-top: 28px;
+    max-width: 640px;
+}
+
+.region--visible .figure--preview {
+    animation-delay: 700ms;
+}
+
+.figure-button {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 1px solid var(--rule-color);
+    background: var(--bg-color);
+    cursor: zoom-in;
+    overflow: hidden;
+    transition: border-color 200ms ease;
+}
+
+.figure-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+}
+
+.figure-button:hover {
+    border-color: var(--signal-color);
+}
+
+.figure-button:hover::after {
+    opacity: 1;
+}
+
+.figure-button:focus-visible {
+    border-color: var(--signal-color);
+    outline: none;
+}
+
+.figure-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+    filter: saturate(0.85);
+}
+
+.figure-button:hover .figure-image {
+    transform: scale(1.025);
+    filter: saturate(1);
+}
+
+.figure-caption {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.figure-caption span {
+    font-size: 12px;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background-color: rgba(10, 10, 10, 0.94);
+    animation: lightbox-in 200ms ease-out both;
+}
+
+.lightbox-frame {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 100%;
+    max-height: 100%;
+    animation: lightbox-frame-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+    width: auto;
+    height: auto;
+    border: 1px solid var(--rule-color);
+}
+
+.lightbox-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.lightbox-controls {
+    display: flex;
+    gap: 20px;
+}
+
+.lightbox-button {
+    padding: 4px 6px;
+    border: 0;
+    background: none;
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lightbox-button:hover {
+    background-color: var(--signal-color);
+    color: var(--bg-color);
+}
+
+.lightbox-button:focus-visible {
+    background-color: var(--signal-color);
+    color: var(--bg-color);
+    outline: none;
+}
+
+@keyframes figure-in {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes lightbox-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes lightbox-frame-in {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 1000px) {
+    .figure-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .lightbox {
+        padding: 12px;
+    }
+
+    .lightbox-controls {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .figure {
+        opacity: 1;
+    }
+
+    .region--visible .figure {
+        animation: none;
+    }
+
+    .lightbox {
+        animation: none;
+    }
+
+    .lightbox-frame {
+        animation: none;
+    }
+
+    .figure-image {
+        transition: none;
+    }
+}

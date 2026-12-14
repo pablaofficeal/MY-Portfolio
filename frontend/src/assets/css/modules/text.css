@@ -162,3 +162,12 @@ button {
         transition: none;
     }
 }
+.link--back::before {
+    content: "← ";
+    display: inline-block;
+    transition: transform 220ms ease;
+}
+
+.link--back:hover::before {
+    transform: translateX(-4px);
+}

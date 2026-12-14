@@ -4,11 +4,8 @@ import LinksConfig from "../../libs/configs/site/links.configs"
 import Region from "../region/region"
 import TextLine from "../text/text.line"
 import TextTitle from "../text/text.title"
-import FigurePreview from "../figure/figure.preview"
-import { findProject } from "../../libs/configs/site/projects.configs"
 
 function KernelSection() {
-    const project = findProject("purec-os")
     const lines = [TextConfig.KERNEL_LINE_1, TextConfig.KERNEL_LINE_2, TextConfig.KERNEL_LINE_3, TextConfig.KERNEL_LINE_4, TextConfig.KERNEL_LINE_5]
     const dumpText = [TextConfig.KERNEL_COMMENT, TextConfig.KERNEL_NAME, LinksConfig.PURECOS.href, ...lines].join("\n")
 
@@ -19,7 +16,6 @@ function KernelSection() {
             {lines.map((line) => (
                 <TextLine key={line} text={line} />
             ))}
-            {project && <FigurePreview project={project} />}
         </Region>
     )
 }

@@ -4,6 +4,7 @@ import TextConfig from "../libs/configs/site/text.configs"
 import Prompt from "../Components/prompt/prompt"
 import Step from "../Components/motion/step"
 import RegionHeader from "../Components/region/region.header"
+import ProjectsFeatured from "../Components/projects/projects.featured"
 import ProjectsTable from "../Components/projects/projects.table"
 import ProjectsSummary from "../Components/projects/projects.summary"
 import StatusBar from "../Components/status/status.bar"
@@ -17,6 +18,9 @@ function ProjectPage() {
             <section className="region region--visible" id={RegionsConfig.SYMTAB.id}>
                 <Step index={1}>
                     <RegionHeader region={RegionsConfig.SYMTAB} />
+                </Step>
+                <Step index={2}>
+                    <ProjectsFeatured />
                 </Step>
                 <ProjectsTable />
                 <Step index={8}>

@@ -1,0 +1,12 @@
+.project-main {
+    color: var(--signal-color);
+    font-size: 12px;
+}
+
+.project-meta {
+    margin: 12px 0 16px;
+}
+
+.back-link {
+    margin-top: 64px;
+}
