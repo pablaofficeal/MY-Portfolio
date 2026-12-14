@@ -1,12 +1,86 @@
-h1,
-h2,
-h3,
-p,
-a,
-span,
-th,
+h1 {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+h2 {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+h3 {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+h4 {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+h5 {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+h6 {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+p {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+a {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+span {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+li {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+ul {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+ol {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+section {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+table {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+th {
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
 td {
     color: var(--fg-color);
+    font-family: var(--font-mono);
+}
+
+button {
     font-family: var(--font-mono);
 }
 
@@ -32,22 +106,20 @@ td {
     gap: 16px;
 }
 
+.text-title-name {
+    font-weight: 700;
+}
+
 .link {
     text-decoration: underline;
     text-underline-offset: 3px;
     overflow-wrap: anywhere;
 }
 
-.link:hover,
-.link:focus-visible {
+.link:hover {
     color: var(--signal-color);
 }
 
-.contact-row {
-    display: flex;
-    gap: 16px;
-}
-
-.contact-label {
-    min-width: 8ch;
+.link:focus-visible {
+    color: var(--signal-color);
 }

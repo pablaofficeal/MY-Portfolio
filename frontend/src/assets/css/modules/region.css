@@ -1,9 +1,6 @@
 .region {
     margin-top: 80px;
-}
-
-.hero .region:first-of-type {
-    margin-top: 0;
+    scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
 .region-header {
@@ -31,7 +28,10 @@
     content: "── ";
 }
 
-.region-range,
+.region-range {
+    color: var(--dim-color);
+}
+
 .region-perms {
     color: var(--dim-color);
 }

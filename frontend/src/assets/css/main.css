@@ -1,4 +1,6 @@
 @import "./modules/root.css";
-@import "./modules/hero.css";
 @import "./modules/text.css";
-@import "./modules/footer.css";
+@import "./modules/cursor.css";
+@import "./modules/nav.css";
+@import "./modules/region.css";
+@import "./modules/status.css";

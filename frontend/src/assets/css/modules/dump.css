@@ -1,4 +1,7 @@
 .dump {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
     color: var(--dim-color);
     white-space: pre;
 }
@@ -35,7 +38,10 @@
     color: var(--fg-color);
 }
 
-.dump-ascii::before,
+.dump-ascii::before {
+    content: "|";
+}
+
 .dump-ascii::after {
     content: "|";
 }

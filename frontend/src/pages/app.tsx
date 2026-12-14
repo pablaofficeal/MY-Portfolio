@@ -1,3 +1,4 @@
+import "../assets/css/home.css"
 import RegionsConfig from "../libs/configs/site/regions.configs"
 import Hero from "../Components/hero/hero"
 import AboutSection from "../Components/sections/about.section"

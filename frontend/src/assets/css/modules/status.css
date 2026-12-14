@@ -1,4 +1,6 @@
 .status-bar {
+    font-size: 14px;
+    line-height: 20px;
     position: fixed;
     left: 0;
     right: 0;

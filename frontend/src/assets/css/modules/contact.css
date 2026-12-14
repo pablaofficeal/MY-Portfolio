@@ -1,0 +1,8 @@
+.contact-row {
+    display: flex;
+    gap: 16px;
+}
+
+.contact-label {
+    min-width: 8ch;
+}

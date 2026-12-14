@@ -1,3 +1,4 @@
+import "../assets/css/404.css"
 import RegionsConfig from "../libs/configs/site/regions.configs"
 import TextConfig from "../libs/configs/site/text.configs"
 import Prompt from "../Components/prompt/prompt"
