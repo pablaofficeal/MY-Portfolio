@@ -1,0 +1,56 @@
+.dump {
+    color: var(--dim-color);
+    white-space: pre;
+}
+
+.dump-row {
+    display: flex;
+    gap: 24px;
+}
+
+.dump-offset {
+    color: var(--dim-color);
+}
+
+.dump-offset--signal {
+    color: var(--signal-color);
+}
+
+.dump-hex {
+    display: flex;
+    gap: 1ch;
+    width: 48ch;
+    color: var(--dim-color);
+}
+
+.dump-byte--signal {
+    color: var(--signal-color);
+}
+
+.dump-byte--gap {
+    margin-left: 1ch;
+}
+
+.dump-ascii {
+    color: var(--fg-color);
+}
+
+.dump-ascii::before,
+.dump-ascii::after {
+    content: "|";
+}
+
+.dump-skip::before {
+    content: "*";
+}
+
+@media (max-width: 700px) {
+    .dump {
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .dump-hex {
+        display: none;
+    }
+}

@@ -1,0 +1,16 @@
+.fault-block {
+    margin-bottom: 16px;
+}
+
+.fault-frame {
+    display: flex;
+    gap: 1ch;
+}
+
+.fault-frame-index {
+    min-width: 3ch;
+}
+
+.fault-return {
+    margin: 40px 0;
+}

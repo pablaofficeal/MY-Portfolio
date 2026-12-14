@@ -1,0 +1,88 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: var(--nav-height);
+    padding: 0 var(--page-gutter);
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--rule-color);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+}
+
+.nav-link {
+    display: inline-flex;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.nav-addr {
+    color: var(--dim-color);
+}
+
+.nav-link:hover .nav-label,
+.nav-link:focus-visible .nav-label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: center;
+    color: var(--dim-color);
+}
+
+.lang-switch::before {
+    content: "[";
+}
+
+.lang-switch::after {
+    content: "]";
+}
+
+.lang-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dim-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.lang-button + .lang-button::before {
+    content: "|";
+    color: var(--dim-color);
+}
+
+.lang-button:hover,
+.lang-button:focus-visible {
+    color: var(--fg-color);
+}
+
+.lang-button--active {
+    color: var(--signal-color);
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .nav {
+        align-items: flex-start;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        font-size: 12px;
+    }
+
+    .nav-links {
+        gap: 4px 16px;
+    }
+}

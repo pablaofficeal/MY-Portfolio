@@ -1,12 +1,13 @@
 :root {
-    --bg-color: #0e0e10;
+    --bg-color: #0a0a0a;
     --fg-color: #ffffff;
-}
-
-html {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
+    --dim-color: #5c5c5c;
+    --rule-color: #1e1e1e;
+    --signal-color: #ffb000;
+    --font-mono: "JetBrains Mono", "IBM Plex Mono", "Roboto Mono", ui-monospace, monospace;
+    --page-gutter: 80px;
+    --nav-height: 52px;
+    --status-height: 44px;
 }
 
 * {
@@ -15,33 +16,37 @@ html {
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 24px);
+}
+
 body {
     width: 100%;
-    max-width: 100%;
     min-height: 100vh;
     background-color: var(--bg-color);
+    color: var(--fg-color);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
     overflow-x: clip;
 }
 
 #root {
     width: 100%;
-    max-width: 100%;
     min-height: 100vh;
-    overflow-x: clip;
-}
-
-.layout {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    padding-top: 32px;
-    overflow: hidden;
 }
 
 .page {
     width: 100%;
-    flex: 1 0 auto;
-    overflow: visible;
+    padding: calc(var(--nav-height) + 56px) var(--page-gutter) calc(var(--status-height) + 80px);
+}
+
+@media (max-width: 700px) {
+    :root {
+        --page-gutter: 20px;
+        --nav-height: 88px;
+    }
 }

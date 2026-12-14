@@ -1,0 +1,30 @@
+.hero {
+    margin-bottom: 24px;
+}
+
+.hero .region {
+    margin-bottom: 40px;
+}
+
+.hero-name {
+    font-size: 56px;
+    line-height: 64px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+    margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+    .hero-name {
+        font-size: 32px;
+        line-height: 40px;
+    }
+
+    .hero-subtitle {
+        font-size: 12px;
+        line-height: 16px;
+    }
+}

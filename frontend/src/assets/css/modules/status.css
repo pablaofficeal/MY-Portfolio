@@ -1,0 +1,35 @@
+.status-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--status-height);
+    padding: 0 var(--page-gutter);
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--rule-color);
+}
+
+.status-group {
+    display: flex;
+    align-items: center;
+}
+
+.status-group > * + *::before {
+    content: "|";
+    margin: 0 18px;
+    color: var(--dim-color);
+}
+
+@media (max-width: 700px) {
+    .status-bar {
+        font-size: 12px;
+    }
+
+    .status-group--right {
+        display: none;
+    }
+}
