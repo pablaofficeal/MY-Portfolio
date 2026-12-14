@@ -2,16 +2,64 @@ import { getCurrentLanguage } from "../../i18n/i18n"
 
 const currentLang = getCurrentLanguage()
 const langDicts = import.meta.glob<Record<string, string>>("../../meta/*.json", { eager: true })
-const langDict = langDicts[`../../meta/${currentLang}.json`];
+const langDict = langDicts[`../../meta/${currentLang}.json`]
 
 function TextConfig() {
     return {
-        HI: langDict.HI,
-        DESCRIPTION_TITLE: langDict.DESCRIPTION_TITLE,
-
-        // Menu and links
-        HomeLinks: langDict.HomeLinks,
-        ProjectLinks: langDict.ProjectLinks,
+        NAME: langDict.NAME,
+        SUBTITLE: langDict.SUBTITLE,
+        HOME_PROMPT: langDict.HOME_PROMPT,
+        REGION: langDict.REGION,
+        ABOUT_LINE_1: langDict.ABOUT_LINE_1,
+        ABOUT_LINE_2: langDict.ABOUT_LINE_2,
+        ABOUT_LINE_3: langDict.ABOUT_LINE_3,
+        ABOUT_LINE_4: langDict.ABOUT_LINE_4,
+        KERNEL_COMMENT: langDict.KERNEL_COMMENT,
+        KERNEL_NAME: langDict.KERNEL_NAME,
+        KERNEL_LINE_1: langDict.KERNEL_LINE_1,
+        KERNEL_LINE_2: langDict.KERNEL_LINE_2,
+        KERNEL_LINE_3: langDict.KERNEL_LINE_3,
+        KERNEL_LINE_4: langDict.KERNEL_LINE_4,
+        KERNEL_LINE_5: langDict.KERNEL_LINE_5,
+        COMPILER_COMMENT: langDict.COMPILER_COMMENT,
+        COMPILER_NAME: langDict.COMPILER_NAME,
+        COMPILER_LINE_1: langDict.COMPILER_LINE_1,
+        COMPILER_LINE_2: langDict.COMPILER_LINE_2,
+        COMPILER_LINE_3: langDict.COMPILER_LINE_3,
+        COMPILER_LINE_4: langDict.COMPILER_LINE_4,
+        CRYPTO_COMMENT: langDict.CRYPTO_COMMENT,
+        CRYPTO_NAME: langDict.CRYPTO_NAME,
+        CRYPTO_LINE_1: langDict.CRYPTO_LINE_1,
+        CRYPTO_LINE_2: langDict.CRYPTO_LINE_2,
+        CRYPTO_LINE_3: langDict.CRYPTO_LINE_3,
+        CONTACT_COMMENT: langDict.CONTACT_COMMENT,
+        CONTACT_GITHUB: langDict.CONTACT_GITHUB,
+        CONTACT_ORG: langDict.CONTACT_ORG,
+        STATUS_MODE: langDict.STATUS_MODE,
+        STATUS_LANG: langDict.STATUS_LANG,
+        PROJECTS_PROMPT: langDict.PROJECTS_PROMPT,
+        COL_ADDR: langDict.COL_ADDR,
+        COL_NAME: langDict.COL_NAME,
+        COL_TYPE: langDict.COL_TYPE,
+        COL_LANG: langDict.COL_LANG,
+        COL_LINK: langDict.COL_LINK,
+        TYPE_KERNEL: langDict.TYPE_KERNEL,
+        TYPE_LIBC: langDict.TYPE_LIBC,
+        TYPE_CRYPTO: langDict.TYPE_CRYPTO,
+        TYPE_COMPILER: langDict.TYPE_COMPILER,
+        TYPE_PKG: langDict.TYPE_PKG,
+        TYPE_TOOLKIT: langDict.TYPE_TOOLKIT,
+        PROJECTS_SYMBOLS: langDict.PROJECTS_SYMBOLS,
+        PROJECTS_LANGS: langDict.PROJECTS_LANGS,
+        FAULT_RUN: langDict.FAULT_RUN,
+        FAULT_SIGNAL: langDict.FAULT_SIGNAL,
+        FAULT_UNKNOWN: langDict.FAULT_UNKNOWN,
+        FAULT_BT: langDict.FAULT_BT,
+        FAULT_FRAME_0: langDict.FAULT_FRAME_0,
+        FAULT_FRAME_1: langDict.FAULT_FRAME_1,
+        FAULT_DUMP: langDict.FAULT_DUMP,
+        FAULT_RETURN: langDict.FAULT_RETURN,
+        FAULT_PROMPT: langDict.FAULT_PROMPT,
     }
 }
 export default TextConfig()
