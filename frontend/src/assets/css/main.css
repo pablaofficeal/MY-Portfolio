@@ -1,6 +1,7 @@
 @import "./modules/root.css";
 @import "./modules/text.css";
 @import "./modules/cursor.css";
+@import "./modules/motion.css";
 @import "./modules/nav.css";
 @import "./modules/region.css";
 @import "./modules/status.css";

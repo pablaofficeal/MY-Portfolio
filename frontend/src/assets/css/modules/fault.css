@@ -14,3 +14,45 @@
 .fault-return {
     margin: 40px 0;
 }
+.fault-glitch {
+    display: inline-block;
+    animation: fault-glitch 3.2s steps(1) infinite;
+}
+
+@keyframes fault-glitch {
+    from {
+        transform: none;
+        text-shadow: none;
+    }
+
+    92% {
+        transform: none;
+        text-shadow: none;
+    }
+
+    94% {
+        transform: translateX(-2px) skewX(-8deg);
+        text-shadow: 2px 0 var(--fg-color);
+    }
+
+    96% {
+        transform: translateX(2px);
+        text-shadow: -2px 0 var(--signal-color);
+    }
+
+    98% {
+        transform: none;
+        text-shadow: 1px 0 var(--fg-color);
+    }
+
+    to {
+        transform: none;
+        text-shadow: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fault-glitch {
+        animation: none;
+    }
+}

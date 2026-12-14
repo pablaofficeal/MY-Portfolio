@@ -111,15 +111,54 @@ button {
 }
 
 .link {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    position: relative;
+    padding: 0 2px;
+    text-decoration: none;
     overflow-wrap: anywhere;
+    background-image: linear-gradient(var(--signal-color), var(--signal-color));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
 }
 
 .link:hover {
-    color: var(--signal-color);
+    color: var(--bg-color);
+    background-size: 100% 100%;
 }
 
 .link:focus-visible {
-    color: var(--signal-color);
+    color: var(--bg-color);
+    background-size: 100% 100%;
+    outline: none;
+}
+
+.link--external::after {
+    content: " ↗";
+    display: inline-block;
+    transition: transform 220ms ease;
+}
+
+.link--external:hover::after {
+    transform: translate(2px, -2px);
+}
+
+.link--internal::after {
+    content: " →";
+    display: inline-block;
+    transition: transform 220ms ease;
+}
+
+.link--internal:hover::after {
+    transform: translateX(4px);
+}
+
+.projects-link {
+    margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link {
+        transition: none;
+    }
 }

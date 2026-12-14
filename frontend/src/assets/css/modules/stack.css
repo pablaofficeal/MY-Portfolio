@@ -1,0 +1,21 @@
+.stack-row {
+    display: grid;
+    grid-template-columns: 12ch minmax(0, 1fr);
+    gap: 16px;
+}
+
+.stack-label {
+    color: var(--dim-color);
+}
+
+.stack-row:hover .stack-label {
+    color: var(--signal-color);
+}
+
+@media (max-width: 700px) {
+    .stack-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        margin-bottom: 8px;
+    }
+}

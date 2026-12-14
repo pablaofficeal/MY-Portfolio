@@ -60,3 +60,69 @@
         display: none;
     }
 }
+.dump-row {
+    opacity: 0;
+    transition: background-color 150ms ease;
+}
+
+.region--visible .dump-row {
+    animation: dump-row-in 240ms steps(4) both;
+    animation-delay: calc(var(--row, 0) * 70ms + 150ms);
+}
+
+.region--visible .dump-byte {
+    animation: dump-byte-flash 700ms ease-out both;
+    animation-delay: calc(var(--row, 0) * 70ms + 150ms);
+}
+
+.region--visible .dump-byte--signal {
+    animation: none;
+}
+
+.dump-row:hover {
+    background-color: var(--rule-color);
+}
+
+.dump-row:hover .dump-hex {
+    color: var(--fg-color);
+}
+
+.dump-row:hover .dump-offset {
+    color: var(--signal-color);
+}
+
+@keyframes dump-row-in {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes dump-byte-flash {
+    from {
+        color: var(--signal-color);
+    }
+
+    to {
+        color: var(--dim-color);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dump-row {
+        opacity: 1;
+    }
+
+    .region--visible .dump-row {
+        animation: none;
+    }
+
+    .region--visible .dump-byte {
+        animation: none;
+    }
+}

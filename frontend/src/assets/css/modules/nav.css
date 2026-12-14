@@ -12,6 +12,7 @@
     padding: 0 var(--page-gutter);
     background-color: var(--bg-color);
     border-bottom: 1px solid var(--rule-color);
+    animation: nav-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .nav-links {
@@ -30,16 +31,27 @@
 
 .nav-addr {
     color: var(--dim-color);
+    transition: color 160ms ease;
+}
+
+.nav-label {
+    background-image: linear-gradient(var(--fg-color), var(--fg-color));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover .nav-addr {
+    color: var(--signal-color);
 }
 
 .nav-link:hover .nav-label {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background-size: 100% 1px;
 }
 
 .nav-link:focus-visible .nav-label {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background-size: 100% 1px;
 }
 
 .lang-switch {
@@ -83,6 +95,28 @@
 .lang-button--active {
     color: var(--signal-color);
     font-weight: 700;
+}
+
+@keyframes nav-in {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@media (max-width: 1300px) {
+    .nav-addr {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav {
+        animation: none;
+    }
 }
 
 @media (max-width: 700px) {

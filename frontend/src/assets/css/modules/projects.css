@@ -47,3 +47,38 @@
         font-size: 12px;
     }
 }
+.projects-row {
+    animation: projects-row-in 360ms ease-out both;
+    animation-delay: calc(var(--row, 0) * 110ms + 600ms);
+    transition: background-color 150ms ease;
+}
+
+.projects-row:hover {
+    background-color: var(--rule-color);
+}
+
+.projects-row:hover .projects-name {
+    color: var(--signal-color);
+}
+
+.projects-row:hover td:first-child {
+    color: var(--signal-color);
+}
+
+@keyframes projects-row-in {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-row {
+        animation: none;
+    }
+}
