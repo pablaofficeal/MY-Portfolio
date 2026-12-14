@@ -4,11 +4,12 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  devtools: {
+    // Remove this `apply` property to enable devtools for build as well
+    apply: 'serve',
+  },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
-  server: {
-    allowedHosts: ["rknbkk5s-5173.euw.devtunnels.ms"]
-  }
 })
