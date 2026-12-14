@@ -2,21 +2,28 @@ import "../assets/css/projects.css"
 import RegionsConfig from "../libs/configs/site/regions.configs"
 import TextConfig from "../libs/configs/site/text.configs"
 import Prompt from "../Components/prompt/prompt"
+import Step from "../Components/motion/step"
 import RegionHeader from "../Components/region/region.header"
 import ProjectsTable from "../Components/projects/projects.table"
 import ProjectsSummary from "../Components/projects/projects.summary"
 import StatusBar from "../Components/status/status.bar"
 
+const PROJECT_REGIONS = [RegionsConfig.SYMTAB]
+
 function ProjectPage() {
     return (
         <main className="page">
             <Prompt text={TextConfig.PROJECTS_PROMPT} />
-            <section className="region" id={RegionsConfig.SYMTAB.id}>
-                <RegionHeader region={RegionsConfig.SYMTAB} />
+            <section className="region region--visible" id={RegionsConfig.SYMTAB.id}>
+                <Step index={1}>
+                    <RegionHeader region={RegionsConfig.SYMTAB} />
+                </Step>
                 <ProjectsTable />
-                <ProjectsSummary />
+                <Step index={8}>
+                    <ProjectsSummary />
+                </Step>
             </section>
-            <StatusBar region={RegionsConfig.SYMTAB} />
+            <StatusBar regions={PROJECT_REGIONS} />
         </main>
     )
 }
