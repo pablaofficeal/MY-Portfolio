@@ -1,15 +1,18 @@
 import type { RegionConfig } from "../../libs/configs/site/regions.configs"
 import TextConfig from "../../libs/configs/site/text.configs"
+import { useActiveRegion } from "../../libs/hooks/useActiveRegion"
 import LangCurrent from "../lang/lang.current"
 
 type StatusBarProps = {
-    region: RegionConfig
+    regions: RegionConfig[]
 }
 
-function StatusBar({ region }: StatusBarProps) {
+function StatusBar({ regions }: StatusBarProps) {
+    const region = useActiveRegion(regions)
+
     return (
         <footer className="status-bar">
-            <div className="status-group">
+            <div className="status-group status-group--live" key={region.id}>
                 <span className="signal">{region.address}</span>
                 <span>{region.label}</span>
                 <span className="dim">{region.perms}</span>

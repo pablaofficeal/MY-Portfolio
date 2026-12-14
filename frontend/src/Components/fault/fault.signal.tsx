@@ -7,7 +7,7 @@ function FaultSignal() {
         <div className="fault-block">
             <p className="text-line">{TextConfig.FAULT_SIGNAL}</p>
             <p className="text-line">
-                <FaultAddress address={RegionsConfig.FAULT.address} signal /> {TextConfig.FAULT_UNKNOWN}
+                <FaultAddress address={RegionsConfig.FAULT.address} signal glitch /> {TextConfig.FAULT_UNKNOWN}
             </p>
         </div>
     )

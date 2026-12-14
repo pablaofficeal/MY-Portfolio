@@ -8,8 +8,8 @@ function ProjectsTable() {
             <table className="projects-table">
                 <ProjectsHead />
                 <tbody>
-                    {ProjectsConfig.map((project) => (
-                        <ProjectsRow key={project.addr} project={project} />
+                    {ProjectsConfig.map((project, index) => (
+                        <ProjectsRow key={project.addr} project={project} index={index} />
                     ))}
                 </tbody>
             </table>

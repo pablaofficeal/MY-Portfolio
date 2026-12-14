@@ -6,7 +6,7 @@ type ExternalLinkProps = {
 
 function ExternalLink({ link }: ExternalLinkProps) {
     return (
-        <a className="link" href={link.href} target="_blank" rel="noreferrer">
+        <a className="link link--external" href={link.href} target="_blank" rel="noreferrer">
             {link.label}
         </a>
     )

@@ -60,6 +60,22 @@ function TextConfig() {
         FAULT_DUMP: langDict.FAULT_DUMP,
         FAULT_RETURN: langDict.FAULT_RETURN,
         FAULT_PROMPT: langDict.FAULT_PROMPT,
+        PROJECTS_LINK: langDict.PROJECTS_LINK,
+        STACK_COMMENT: langDict.STACK_COMMENT,
+        STACK_LANG_LABEL: langDict.STACK_LANG_LABEL,
+        STACK_LANG: langDict.STACK_LANG,
+        STACK_BUILD_LABEL: langDict.STACK_BUILD_LABEL,
+        STACK_BUILD: langDict.STACK_BUILD,
+        STACK_DB_LABEL: langDict.STACK_DB_LABEL,
+        STACK_DB: langDict.STACK_DB,
+        STACK_SERVICES_LABEL: langDict.STACK_SERVICES_LABEL,
+        STACK_SERVICES: langDict.STACK_SERVICES,
+        STACK_INFRA_LABEL: langDict.STACK_INFRA_LABEL,
+        STACK_INFRA: langDict.STACK_INFRA,
+        WORK_COMMENT: langDict.WORK_COMMENT,
+        WORK_LINE_1: langDict.WORK_LINE_1,
+        WORK_LINE_2: langDict.WORK_LINE_2,
+        WORK_LINE_3: langDict.WORK_LINE_3,
     }
 }
 export default TextConfig()

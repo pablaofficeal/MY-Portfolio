@@ -15,7 +15,7 @@ function Dump({ text, base, maxRows = 8 }: DumpProps) {
     return (
         <div className="dump" aria-hidden="true">
             {visible.map((row, index) => (
-                <DumpRow key={row.offset} row={row} signal={index === 0} />
+                <DumpRow key={row.offset} row={row} index={index} />
             ))}
             <DumpEnd offset={dumpEnd(text, base)} skipped={rows.length > maxRows} />
         </div>
