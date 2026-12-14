@@ -12,7 +12,7 @@ function CompilerSection() {
     return (
         <Region region={RegionsConfig.COMPILER} dumpText={dumpText}>
             <TextLine text={TextConfig.COMPILER_COMMENT} />
-            <TextTitle name={TextConfig.COMPILER_NAME} link={LinksConfig.PGT} />
+            <TextTitle name={TextConfig.COMPILER_NAME} link={LinksConfig.PGT} slug="pgt" />
             {lines.map((line) => (
                 <TextLine key={line} text={line} />
             ))}

@@ -12,7 +12,7 @@ function CryptoSection() {
     return (
         <Region region={RegionsConfig.CRYPTO} dumpText={dumpText}>
             <TextLine text={TextConfig.CRYPTO_COMMENT} />
-            <TextTitle name={TextConfig.CRYPTO_NAME} link={LinksConfig.CRYPT} />
+            <TextTitle name={TextConfig.CRYPTO_NAME} link={LinksConfig.CRYPT} slug="libpurecrypt" />
             {lines.map((line) => (
                 <TextLine key={line} text={line} />
             ))}
